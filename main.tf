@@ -12,5 +12,15 @@ resource "azurerm_cosmosdb_table" "cosmosdb_tables" {
       max_throughput = autoscale_settings.value.max_throughput
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
